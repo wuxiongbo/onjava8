@@ -1,22 +1,8 @@
-buildscript {
-    repositories {
-        maven {
-            url 'https://plugins.gradle.org/m2/'
-        }
-    }
-    dependencies {
-        classpath 'me.champeau.gradle:jmh-gradle-plugin:0.5.2'
-    }
+plugins {
+    id 'me.champeau.jmh' version '0.7.4'
 }
 
-// 导入其他的 gradle 配置文件
-subprojects {
-    apply from: "$rootProject.projectDir/gradle/java.gradle"
-    apply from: "$rootProject.projectDir/gradle/junit-jupiter.gradle"
-    apply from: "$rootProject.projectDir/gradle/jmh.gradle"
-    // apply from: "$rootProject.projectDir/gradle/findbugs.gradle"
-    // apply plugin: 'com.mindviewinc.tagging'
-    apply from: "$rootProject.projectDir/gradle/checkstyle.gradle"
-}
-
-apply from: 'gradle/subprojects.gradle'
+apply from: layout.projectDirectory.file('gradle/java.gradle').asFile
+apply from: layout.projectDirectory.file('gradle/junit-jupiter.gradle').asFile
+apply from: layout.projectDirectory.file('gradle/jmh.gradle').asFile
+apply from: layout.projectDirectory.file('gradle/checkstyle.gradle').asFile

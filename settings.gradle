@@ -1,14 +1,14 @@
-def isSubproject = { File file ->
-    file.isDirectory() &&
-            !file.name.contains('.git') &&
-            !file.name.contains('.gradle') &&
-            !file.name.contains('.idea') &&
-            !file.name.contains('build') &&
-            !file.name.contains('gradle') &&
-            !file.name.contains('test') &&
-            !file.name.contains('.fastRequest')
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
 }
 
-String[] subprojects = rootDir.listFiles().findAll(isSubproject).collect { it.name }
+dependencyResolutionManagement {
+    repositoriesMode.set(org.gradle.api.initialization.resolve.RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
+    }
+}
 
-include subprojects
+rootProject.name = 'onjava8'

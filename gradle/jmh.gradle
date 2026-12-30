@@ -1,17 +1,18 @@
-apply plugin: 'me.champeau.gradle.jmh'
+import org.gradle.api.file.DuplicatesStrategy
+
+apply plugin: 'me.champeau.jmh'
+
+def sourceRoot = rootProject.layout.projectDirectory
 
 sourceSets {
     jmh {
-        java {
-            srcDir projectDir
-        }
+        java.setSrcDirs([sourceRoot.dir('src/jmh/java')])
+        resources.setSrcDirs([sourceRoot.dir('src/jmh/resources')])
     }
 }
 
 jmh {
-    jmhVersion = '1.17.4'
-    duplicateClassesStrategy = 'warn'
-    failOnError = true
-    // See https://github.com/melix/jmh-gradle-plugin
-    // for other options
+    jmhVersion.set('1.37')
+    failOnError.set(true)
+    duplicateClassesStrategy.set(DuplicatesStrategy.WARN)
 }

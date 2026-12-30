@@ -1,39 +1,41 @@
-apply plugin: 'java'
-sourceCompatibility = '1.8'
-targetCompatibility = '1.8'
+import org.gradle.api.tasks.compile.JavaCompile
+import org.gradle.jvm.toolchain.JavaLanguageVersion
+import org.gradle.api.plugins.JavaPlugin
 
-compileJava {
-    options.compilerArgs << "-Xlint:unchecked" << "-Xlint:deprecation"
+apply plugin: JavaPlugin
+
+def sourceRoot = rootProject.layout.projectDirectory
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 sourceSets {
     main {
-        java {
-            srcDir projectDir
-            exclude "tests/**"
-        }
-        resources {
-            srcDir projectDir
-            include '*.xml'
-        }
+        java.setSrcDirs([sourceRoot.dir('src/main/java')])
+        resources.setSrcDirs([sourceRoot.dir('src/main/resources')])
     }
-    
     test {
-        java {
-            srcDir file("tests")
-        }
+        java.setSrcDirs([sourceRoot.dir('src/test/java')])
     }
 }
 
-repositories {
-    jcenter()
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xlint:unchecked', '-Xlint:deprecation'])
 }
 
 dependencies {
-    compile 'ch.qos.logback:logback-classic:1.1.7'
-    compile 'com.google.guava:guava:21.0'
-    // Logging:
-    compile 'org.slf4j:slf4j-api:1.7.21'
+    implementation 'ch.qos.logback:logback-classic:1.1.7'
+    implementation 'com.google.guava:guava:21.0'
+    implementation 'org.slf4j:slf4j-api:1.7.21'
+    implementation 'com.io7m.xom:xom:1.2.10'
     // You can also use the JDK's built-in logging as the back end:
-    // compile group: 'org.slf4j:slf4j-jdk14:1.7.21'
+    // implementation 'org.slf4j:slf4j-jdk14:1.7.21'
+}
+
+configurations.configureEach {
+    resolutionStrategy.force 'xml-apis:xml-apis:1.0.b2'
 }

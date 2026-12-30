@@ -1,14 +1,23 @@
+import org.gradle.api.JavaVersion
+import org.gradle.api.plugins.quality.Checkstyle
+import org.gradle.api.plugins.quality.CheckstyleExtension
+import org.gradle.jvm.toolchain.JavaLanguageVersion
+
 apply plugin: 'checkstyle'
 
-checkstyle {
-    ignoreFailures = true
-    configFile = new File(rootProject.projectDir, 'checkstyle.xml')
-    sourceSets = [sourceSets.main]
-}
+def checkstyleConfig = extensions.getByType(CheckstyleExtension)
+checkstyleConfig.ignoreFailures = true
+checkstyleConfig.configFile = rootProject.layout.projectDirectory.file('checkstyle.xml').asFile
+checkstyleConfig.sourceSets = [sourceSets.main]
+
+def runtimeJavaVersion = JavaVersion.current().majorVersion as int
 
 tasks.withType(Checkstyle).configureEach {
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(runtimeJavaVersion)
+    }
     reports {
-        xml.enabled = false
-        html.enabled = true
+        xml.required = false
+        html.required = true
     }
 }
